@@ -987,7 +987,7 @@ impl Bindings {
                 writer.write_all(self.module.to_string().as_bytes())?;
             }
         }
-        Ok(())
+        writer.flush()
     }
 
     /// Gets the rustfmt path to rustfmt the generated bindings.

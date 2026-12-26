@@ -857,3 +857,14 @@ fn test_wrap_static_fns() {
         .unwrap();
     }
 }
+
+#[test]
+#[cfg(target_os = "linux")]
+fn test_write_reports_flush_errors() {
+    let bindings = Builder::default()
+        .header_contents("test.h", "int f(int x);")
+        .generate()
+        .unwrap();
+    let full = fs::File::create("/dev/full").unwrap();
+    assert!(bindings.write(std::io::BufWriter::new(full)).is_err());
+}
